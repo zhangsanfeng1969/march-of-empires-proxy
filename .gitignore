@@ -1,0 +1,19 @@
+# 本地节点与状态（含服务器/端口/密码等凭证，请勿提交）
+nodes.yaml
+state.json
+
+# 运行时日志与缓存
+runtime/
+*.log
+cache.db
+
+# 本地备份
+backup*/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 内核二进制与地理库（需自行放置，见 README）
+core/verge-mihomo.exe
+core/Country.mmdb
