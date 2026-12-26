@@ -14,6 +14,9 @@ backup*/
 __pycache__/
 *.pyc
 
+# 本地打包辅助产物
+_payload.json
+
 # 内核二进制与地理库（需自行放置，见 README）
 core/verge-mihomo.exe
 core/Country.mmdb
