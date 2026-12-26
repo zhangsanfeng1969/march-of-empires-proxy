@@ -1,0 +1,47 @@
+# 节点配置示例（复制为 nodes.yaml 后使用，或由软件“测速更新节点”自动生成）
+# 仅保留支持 UDP 转发的协议：ss / vmess / vless / trojan / hysteria2 / anytls / tuic / socks5
+# http 类型为 HTTP CONNECT，仅支持 TCP，不会被本软件采用。
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9097
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+proxies:
+  - name: "示例-VLESS-节点"
+    type: vless
+    server: example.com
+    port: 443
+    uuid: "your-uuid-here"
+    tls: true
+    udp: true
+  - name: "示例-SS-节点"
+    type: ss
+    server: example.com
+    port: 8388
+    cipher: aes-256-gcm
+    password: "your-password-here"
+    udp: true
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - "示例-VLESS-节点"
+      - "示例-SS-节点"
+  - name: AUTO
+    type: url-test
+    proxies:
+      - "示例-VLESS-节点"
+      - "示例-SS-节点"
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+rules:
+  - MATCH,PROXY
