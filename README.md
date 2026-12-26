@@ -140,6 +140,6 @@ If this tool helps you, feel free to buy me a coffee — your support keeps this
 
 | 微信 WeChat | 支付宝 Alipay |
 | :---: | :---: |
-| ![WeChat](https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fpayapp.wechatpay.cn%2Fsjt%2Fqr%2FAQFNflwq4sQdvA0_WXfvyoPP%3Fq%3Dapp) | ![Alipay](https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fqr.alipay.com%2Ffkx11513qb5ivymml4duz56%3Ft%3D1749976236861) |
+| ![WeChat](assets/wechat.svg) | ![Alipay](assets/alipay.svg) |
 
 </div>
