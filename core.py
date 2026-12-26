@@ -13,7 +13,11 @@ import urllib.request
 
 import yaml
 
-APP_DIR = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, "frozen", False):
+    # PyInstaller 打包后以 exe 所在目录为程序根目录
+    APP_DIR = os.path.dirname(sys.executable)
+else:
+    APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CORE_EXE = os.path.join(APP_DIR, "core", "verge-mihomo.exe")
 NODES_FILE = os.path.join(APP_DIR, "nodes.yaml")
 STATE_FILE = os.path.join(APP_DIR, "state.json")
